@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra Tiếng Anh 8 - Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-grad-1: #8854C0;
+            --bg-grad-2: #FDCB6E;
+            --bg-grad-3: #00C9A7;
+            --bg-grad-4: #E84393;
+            --correct-color: #00D26A;
+            --correct-shadow: #00A352;
+            --wrong-color: #FF4757;
+            --wrong-shadow: #D63031;
+            --btn-default: #F0F3F8;
+            --btn-shadow: #CBD0D9;
+            --text-dark: #2D3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', 'Quicksand', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3), var(--bg-grad-4));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: relative;
+            padding: 20px 10px 60px 10px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-patterns {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath fill='%23FFFFFF' d='M30 15 l3 7 h7 l-5 5 l2 7 l-7-4 l-7 4 l2-7 l-5-5 h7 z M80 70 l4 9 h9 l-7 6 l3 9 l-9-5 l-9 5 l3-9 l-7-6 h9 z M15 85 a 8 8 0 1 0 16 0 a 8 8 0 1 0 -16 0 M90 20 a 10 10 0 1 0 20 0 a 10 10 0 1 0 -20 0'%3E%3C/path%3E%3C/svg%3E");
+            animation: floatingPattern 25s linear infinite;
+        }
+
+        @keyframes floatingPattern {
+            from { background-position: 0 0; }
+            to { background-position: 500px 1000px; }
+        }
+
+        .main-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .teacher-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 8px 22px;
+            border-radius: 25px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #8854C0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+            margin-bottom: 12px;
+        }
+
+        .notice-banner {
+            background: #FFF3BF;
+            border: 3px solid #FCC419;
+            border-radius: 20px;
+            padding: 16px 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            margin-bottom: 25px;
+            animation: pulseBanner 2s infinite alternate;
+        }
+
+        @keyframes pulseBanner {
+            0% { transform: scale(0.99); }
+            100% { transform: scale(1.01); }
+        }
+
+        .notice-title {
+            color: #E67700;
+            font-size: 1.1rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .notice-body {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #495057;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .notice-highlight {
+            display: block;
+            margin-top: 6px;
+            color: #D9480F;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            border: 4px solid #FFFFFF;
+            transition: transform 0.2s ease;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: #E84393;
+            color: white;
+            font-weight: 800;
+            padding: 3px 12px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #8854C0;
+            color: white;
+            font-weight: 900;
+            padding: 4px 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            margin-left: 6px;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #2D3436;
+            margin-bottom: 18px;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-btn {
+            background: var(--btn-default);
+            border: 2px solid #DCDFE6;
+            border-radius: 18px;
+            padding: 14px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2D3436;
+            cursor: pointer;
+            box-shadow: 0 6px 0 var(--btn-shadow);
+            transition: all 0.15s ease;
+            text-align: left;
+            position: relative;
+            outline: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 var(--btn-shadow);
+            background: #FFFFFF;
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 var(--btn-shadow);
+        }
+
+        .option-btn.correct {
+            background: var(--correct-color) !important;
+            color: white !important;
+            border-color: #00B159 !important;
+            box-shadow: 0 6px 0 var(--correct-shadow) !important;
+        }
+
+        .option-btn.wrong {
+            background: var(--wrong-color) !important;
+            color: white !important;
+            border-color: #E03B4B !important;
+            box-shadow: 0 6px 0 var(--wrong-shadow) !important;
+            animation: shake 0.4s ease;
+        }
+
+        .fill-input-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .text-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 18px;
+            border: 3px solid #CBD0D9;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #2D3436;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .text-input:focus {
+            border-color: #8854C0;
+        }
+
+        .check-btn {
+            background: #8854C0;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #6C38A1;
+            transition: all 0.15s ease;
+        }
+
+        .check-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #6C38A1;
+        }
+
+        .check-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #6C38A1;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .explanation-box {
+            margin-top: 20px;
+            background: #F8F9FA;
+            border-left: 6px solid #8854C0;
+            border-radius: 12px;
+            padding: 18px;
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exp-title {
+            font-weight: 900;
+            color: #8854C0;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .exp-step {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #2D3436;
+        }
+
+        .exp-step-title {
+            font-weight: 800;
+            color: #0984E3;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin: 40px 0 20px 0;
+        }
+
+        .submit-btn {
+            background: #00C9A7;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 900;
+            padding: 16px 48px;
+            border: none;
+            border-radius: 30px;
+            box-shadow: 0 8px 0 #00967D;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 11px 0 #00967D;
+        }
+
+        .submit-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 3px 0 #00967D;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 24px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.6); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .score-badge {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #FDCB6E;
+            color: #D63031;
+            font-size: 2.2rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px auto;
+            box-shadow: 0 8px 0 #E1B12C;
+        }
+
+        .modal-feedback {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #2D3436;
+            margin: 15px 0 25px 0;
+            line-height: 1.5;
+        }
+
+        .close-modal-btn {
+            background: #8854C0;
+            color: white;
+            font-weight: 800;
+            font-size: 1.1rem;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #6C38A1;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-patterns"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="main-wrapper">
+        <header>
+            <div class="teacher-tag">Giáo viên tạo: Ms Lê Hằng English</div>
+        </header>
+
+        <div class="notice-banner">
+            <div class="notice-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</div>
+            <div class="notice-body">
+                Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.
+                Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!
+                <span class="notice-highlight">* KÉO TỚI ĐÂU, LÀM TỚI ĐÓ! *</span>
+            </div>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="submit-section">
+            <button class="submit-btn" onclick="submitQuiz()">NỘP BÀI THI 🚀</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-content">
+            <div class="score-badge" id="modal-score">0/30</div>
+            <h2 style="color: #8854C0; font-weight: 900;" id="modal-title">KẾT QUẢ BÀI THI</h2>
+            <div class="modal-feedback" id="modal-msg"></div>
+            <button class="close-modal-btn" onclick="closeModal()">Đóng & Xem Lại Bài</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            // --- PART III: MULTIPLE CHOICE (QUESTIONS 1 TO 10) ---
+            {
+                type: "mc",
+                qNumLabel: "Part III - Q1",
+                section: "Part III: Multiple Choice",
+                question: "1. The Tay is the second largest ________ group in Viet Nam.",
+                options: ["A. minority", "B. majority", "C. ethnic", "D. national"],
+                correct: 2,
+                explanation: {
+                    step1: "Người Tày là nhóm dân tộc lớn thứ hai ở Việt Nam.",
+                    step2: "• A. minority (n): dân tộc thiểu số\n• B. majority (n): đa số\n• C. ethnic (adj): thuộc về dân tộc (ethnic group = nhóm dân tộc)\n• D. national (adj): thuộc về quốc gia",
+                    step3: "Cụm danh từ ghép cố định trong tiếng Anh: 'ethnic group' có nghĩa là 'nhóm dân tộc'.",
+                    step4: "Loại A, B, D vì 'minority' đứng sau 'ethnic' (ethnic minority group); 'majority' chỉ đa số; 'national' không ghép thành cụm nhóm dân tộc."
+                }
+            },
+            {
+                type: "mc",
+                qNumLabel: "Part III - Q2",
+                section: "Part III: Multiple Choice",
+                question: "2. We used to stay in a stilt house, which ________ terraced fields.",
+                options: ["A. overlooks", "B. sees", "C. near", "D. enjoys"],
+                correct: 0,
+                explanation: {
+                    step1: "Chúng tớ đã từng ở trong một ngôi nhà sàn nhìn ra những thửa ruộng bậc thang.",
+                    step2: "• A. overlooks (v): nhìn ra / trông ra (hướng nhìn cảnh quan)\n• B. sees (v): nhìn thấy\n• C. near (prep): ở gần\n• D. enjoys (v): thưởng thức / tận hưởng",
+                    step3: "Động từ 'overlooks' miêu tả vị trí ngôi nhà có hướng nhìn bao quát ra cảnh quan ruộng bậc thang phía trước.",
+                    step4: "Loại B (sees - nhìn thấy chung chung); C (near là giới từ không phải động từ); D (enjoys - thưởng thức không miêu tả vị trí hướng nhìn)."
+                }
+            },
+            {
+                type: "mc",
+                qNumLabel: "Part III - Q3",
+                section: "Part III: Multiple Choice",
+                question: "3. The nomads move two or three times a year to look for new ________ for their cattle.",
+                options: ["A. land", "B. houses", "C. pastures", "D. products"],
+                correct: 2,
+                explanation: {
+                    step1: "Những người dân mục tộc di chuyển hai hoặc ba lần một năm để tìm đồng cỏ mới cho gia súc của họ.",
+                    step2: "• A. land (n): đất đai\n• B. houses (n): nhà cửa\n• C. pastures (n): các đồng cỏ chăn nuôi\n• D. products (n): sản phẩm",
+                    step3: "Danh từ 'pastures' chỉ những cánh đồng cỏ chuyên dùng chăn thả đàn gia súc ('cattle').",
+                    step4: "Loại A (đất chung chung không chuyên dụng chăn thả); B (nhà cửa); D (sản phẩm)."
+                }
+            },
+            {
+                type: "mc",
+                qNumLabel: "Part III - Q4",
+                section: "Part III: Multiple Choice",
+                question: "4. The Xoe dance has more than 30 forms ________ on the first six ancient forms.",
+                options: ["A. depended", "B. laid", "C. created", "D. based"],
+                correct: 3,
+                explanation: {
+                    step1: "Điệu múa Xòe có hơn 30 hình thái dựa trên 6 điệu cổ đầu tiên.",
+                    step2: "• A. depended (v): phụ thuộc vào (depend on)\n• B. laid (v): đặt / để lên\n• C. created (v): tạo ra\n• D. based (v): dựa trên / căn cứ vào (based on)",
+                    step3: "Cụm động từ dạng phân từ 2 rút gọn đi với giới từ 'on': `based on` có nghĩa là 'dựa trên'.",
+                    step4: "Loại A (depended on = phụ thuộc); B (laid on = đặt lên); C (created không đi với giới từ 'on')."
+                }
+            },
+            {
+                type: "mc",
+                qNumLabel: "Part III - Q5",
+                section: "Part III: Multiple Choice",
+                question: "5. I enjoy gardening and taking care ________ my plants during my leisure time.",
+                options: ["A. on", "B. out", "C. in", "D. of"],
+                correct: 3,
+                explanation: {
+                    step1: "Tớ thích làm vườn và chăm sóc cây cối trong thời gian rảnh rỗi.",
+                    step2: "• A. on (prep): trên\n• B. out (prep): ra ngoài\n• C. in (prep): trong\n• D. of (prep): của (cụm take care of)",
+                    step3: "Cụm động từ cố định: `take care of somebody/something` có nghĩa là 'chăm sóc ai/cái gì'.",
+                    step4: "Loại A, B, C vì giới từ On, Out, In không ghép với 'take care' để tạo thành nghĩa chăm sóc."
+                }
+            },
+            {
+                type: "mc",
+                qNumLabel: "Part III - Q6",
+                section: "Part III: Multiple Choice",
+                question: "6. ________ teenagers listen to music to relax but only ________ of them are into opera.",
+                options: ["A. Any/lots", "B. Many/a few", "C. Much/some", "D. A/few"],
+                correct: 1,
+                explanation: {
+                    step1: "Nhiều thanh thiếu niên nghe nhạc để thư giãn nhưng chỉ một số ít trong đó mê nhạc opera.",
+                    step2: "• A. Any / lots: Bất kỳ / nhiều\n• B. Many / a few: Nhiều / một vài (chỉ số ít)\n• C. Much / some: Nhiều (đi với không đếm được) / một ít\n• D. A / few: Sai mạo từ / rất ít",
+                    step3: "'teenagers' là danh từ đếm được số nhiều đi với 'Many'. Vế tương phản có 'only' đi với 'a few' ('only a few of them' = chỉ một vài người).",
+                    step4: "Loại A (Any không đứng đầu câu khẳng định này); C ('Much' chỉ đi với danh từ không đếm được); D dùng 'A teenagers' sai ngữ pháp."
+                }
+            },
+            {
+                type: "mc",
+                qNumLabel: "Part III - Q7",
+                section: "Part III: Multiple Choice",
+                question: "7. John sings ________ than anyone in the choir.",
+                options: ["A. beautiful", "B. more beautiful", "C. beautifully", "D. more beautifully"],
+                correct: 3,
+                explanation: {
+                    step1: "John hát hay hơn bất kỳ ai trong dàn hợp xướng.",
+                    step2: "• A. beautiful (adj): đẹp / hay\n• B. more beautiful (adj so sánh hơn): đẹp hơn\n• C. beautifully (adv): một cách hay / đẹp\n• D. more beautifully (adv so sánh hơn): hay hơn",
+                    step3: "Bổ nghĩa cho động từ thường 'sings' cần một trạng từ ('beautifully'). Dạng so sánh hơn có 'than' là 'more beautifully'.",
+                    step4: "Loại A, B vì là tính từ không bổ nghĩa cho động từ thường 'sings'; C chưa chia dạng so sánh hơn."
+                }
+            },
+            {
+                type: "mc",
+                qNumLabel: "Part III - Q8",
+                section: "Part III: Multiple Choice",
+                question: "8. Every year, the Bulgarians hold the Surva Festival to chase away ________.",
+                options: ["A. bad spirits", "B. festival goers", "C. martial artists", "D. good luck"],
+                correct: 0,
+                explanation: {
+                    step1: "Hàng năm, người Bulgaria tổ chức Lễ hội Surva để xua đuổi tà ma.",
+                    step2: "• A. bad spirits (n): tà ma / điềm xấu\n• B. festival goers (n): những người đi hội\n• C. martial artists (n): các võ sĩ\n• D. good luck (n): may mắn",
+                    step3: "Cụm từ dân gian: 'chase away bad spirits' (xua đuổi tà ma) là mục đích của lễ hội hóa trang Surva.",
+                    step4: "Loại B (người đi hội); C (võ sĩ); D (sự may mắn - không ai xua đuổi may mắn)."
+                }
+            },
+            {
+                type: "mc",
+                qNumLabel: "Part III - Q9",
+                section: "Part III: Multiple Choice",
+                question: "9. He is ________ about the traditions and customs of Sa Huynh culture.",
+                options: ["A. interested", "B. passionate", "C. into", "D. keen"],
+                correct: 1,
+                explanation: {
+                    step1: "Anh ấy rất đam mê về các truyền thống và tập quán của văn hóa Sa Huỳnh.",
+                    step2: "• A. interested (adj): hứng thú (interested in)\n• B. passionate (adj): đam mê (passionate about)\n• C. into (prep): mê (be into sth)\n• D. keen (adj): hăng hái (keen on)",
+                    step3: "Cụm tính từ đi với giới từ 'about' chỉ sự đam mê: `be passionate about something`.",
+                    step4: "Loại A vì 'interested' đi với 'in'; C 'into' không đi với 'about'; D 'keen' đi với 'on'."
+                }
+            },
+            {
+                type: "mc",
+                qNumLabel: "Part III - Q10",
+                section: "Part III: Multiple Choice",
+                question: "10. In the past, men ________ wear Ao Dai, but today they ________ wear it.",
+                options: ["A. had to/ didn't have to", "B. had to/ doesn't have to", "C. had to/ don't have to", "D. had to/ had to"],
+                correct: 2,
+                explanation: {
+                    step1: "Trong quá khứ, nam giới phải mặc Áo Dài, nhưng ngày nay họ không bắt buộc phải mặc nó nữa.",
+                    step2: "• A. had to / didn't have to: phải / đã không phải\n• B. had to / doesn't have to: chia sai trợ động từ số ít\n• C. had to / don't have to: phải (quá khứ) / không bắt buộc (hiện tại số nhiều)\n• D. had to / had to: mâu thuẫn thời gian",
+                    step3: "'In the past' dùng quá khứ 'had to'. 'today' ở hiện tại với chủ ngữ số nhiều 'they' dùng dạng phủ định 'don't have to'.",
+                    step4: "Loại A vì dùng quá khứ 'didn't' cho vế 'today'; B dùng 'doesn't' sai với 'they'; D mâu thuẫn nghĩa."
+                }
+            },
+
+            // --- PART IV: VERB FORMS (QUESTIONS 1 TO 10) ---
+            {
+                type: "fill",
+                qNumLabel: "Part IV - Q1",
+                section: "Part IV: Verb Forms",
+                question: "1. Would you like ________ (buy) some snack?",
+                correctAnswers: ["to buy"],
+                explanation: {
+                    step1: "Bạn có muốn mua một chút đồ ăn vặt không?",
+                    step2: "• buy (v): mua\n• Would you like + to-V: Lời mời lịch sự",
+                    step3: "Cấu trúc ngữ pháp lời mời lịch sự: `Would you like + to-V` -> điền 'to buy'.",
+                    step4: "Không dùng 'buying' hay 'buy' nguyên thể không 'to' sau 'Would you like'."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part IV - Q2",
+                section: "Part IV: Verb Forms",
+                question: "2. I think I ________ (bring) a raincoat. It's cold and rainy there.",
+                correctAnswers: ["should bring", "will bring", "have to bring"],
+                explanation: {
+                    step1: "Tớ nghĩ tớ nên / sẽ mang theo áo mưa. Ở đó trời lạnh và mưa đấy.",
+                    step2: "• bring (v): mang theo\n• I think I + should/will + V-bare: Đưa ra nhận định/lời khuyên cá nhân",
+                    step3: "Đưa ra lời khuyên cá nhân tự dự đoán dựa trên thời tiết 'cold and rainy' -> 'should bring' (hoặc 'will bring').",
+                    step4: "Không chia thì quá khứ vì sự việc nói về dự định chuyến đi tới."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part IV - Q3",
+                section: "Part IV: Verb Forms",
+                question: "3. Vietnamese people annually ________ (hold) this festival to commemorate Saint Giong.",
+                correctAnswers: ["hold"],
+                explanation: {
+                    step1: "Người dân Việt Nam hàng năm đều tổ chức lễ hội này để tưởng nhớ Thánh Gióng.",
+                    step2: "• hold (v): tổ chức lễ hội\n• annually (adv): hàng năm (dấu hiệu Hiện tại đơn)",
+                    step3: "Trạng ngữ 'annually' (hàng năm) chỉ thói quen/sự thật lặp lại -> Động từ chia hiện tại đơn giữ nguyên 'hold'.",
+                    step4: "Không chia quá khứ hay tiếp diễn vì đây là sự thật lịch sử truyền thống hàng năm."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part IV - Q4",
+                section: "Part IV: Verb Forms",
+                question: "4. If the weather is beautiful, we ________ (go/camp).",
+                correctAnswers: ["will go camping"],
+                explanation: {
+                    step1: "Nếu thời tiết đẹp, chúng tớ sẽ đi cắm trại.",
+                    step2: "• go camping (v phr): đi cắm trại\n• If Type 1: If + S + V(pres), S + will + V-bare",
+                    step3: "Câu điều kiện loại 1 diễn tả khả năng ở hiện tại/tương lai: mệnh đề chính dùng `will + go camping`.",
+                    step4: "Không dùng 'would go' (loại 2) vì mệnh đề If chia hiện tại đơn 'is'."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part IV - Q5",
+                section: "Part IV: Verb Forms",
+                question: "5. ________ (cook) and ________ (try) new recipes are creative ways to spend your free time.",
+                correctAnswers: ["Cooking / trying", "cooking / trying", "Cooking - trying", "cooking - trying"],
+                explanation: {
+                    step1: "Việc nấu ăn và thử các công thức mới là những cách sáng tạo để dành thời gian rảnh.",
+                    step2: "• Cooking and trying (Danh động từ V-ing làm chủ ngữ)",
+                    step3: "Hai danh động từ 'Cooking' và 'trying' đứng ở đầu câu đóng vai trò làm chủ ngữ song song.",
+                    step4: "Không dùng động từ nguyên thể đứng đầu câu làm chủ ngữ dạng này."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part IV - Q6",
+                section: "Part IV: Verb Forms",
+                question: "6. They often struggle with ________ (balance) schoolwork and social life.",
+                correctAnswers: ["balancing"],
+                explanation: {
+                    step1: "Họ thường gặp khó khăn với việc cân bằng bài vở ở trường và cuộc sống xã hội.",
+                    step2: "• balance (v): cân bằng\n• struggle with + V-ing: gặp khó khăn trong việc làm gì",
+                    step3: "Đứng sau giới từ 'with' động từ bắt buộc chia dạng V-ing -> 'balancing'.",
+                    step4: "Không dùng động từ nguyên thể 'balance' sau giới từ."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part IV - Q7",
+                section: "Part IV: Verb Forms",
+                question: "7. Would you mind ________ (help) me with this exercise?",
+                correctAnswers: ["helping"],
+                explanation: {
+                    step1: "Bạn có phiền giúp tớ làm bài tập này không?",
+                    step2: "• help (v): giúp đỡ\n• Would you mind + V-ing: phiền lòng làm gì",
+                    step3: "Cấu trúc nhờ vả lịch sự: `Would you mind + V-ing` -> 'helping'.",
+                    step4: "Không dùng 'to help' hay 'help' nguyên thể sau 'Would you mind'."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part IV - Q8",
+                section: "Part IV: Verb Forms",
+                question: "8. If you can't go out tomorrow, we ________ (stay) home watching a movie. Is it ok?",
+                correctAnswers: ["will stay", "can stay"],
+                explanation: {
+                    step1: "Nếu ngày mai cậu không thể đi ra ngoài, chúng tớ sẽ ở nhà xem phim. Có được không?",
+                    step2: "• stay (v): ở lại\n• If Type 1: If + S + V(pres), S + will + V-bare",
+                    step3: "Câu điều kiện loại 1 giả định sự việc ở tương lai 'tomorrow' -> 'will stay'.",
+                    step4: "Không dùng quá khứ 'stayed' hay 'would stay'."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part IV - Q9",
+                section: "Part IV: Verb Forms",
+                question: "9. - “Why don't we ________ (do) our essay now? We can help each other.”\n- “I'm sorry, I can't. I ________ (help) my dad with his new computer.”",
+                correctAnswers: ["do / am helping", "do / have to help", "do / will help"],
+                explanation: {
+                    step1: "- “Tại sao chúng mình không làm bài luận ngay bây giờ nhỉ? Chúng mình có thể giúp đỡ lẫn nhau.”\n- “Tớ xin lỗi, tớ không thể. Tớ đang giúp / phải giúp bố tớ với chiếc máy tính mới của ông.”",
+                    step2: "• Why don't we + V-bare: Lời rủ rê\n• am helping: Hiện tại tiếp diễn chỉ lịch trình bận rộn",
+                    step3: "Vế 1 có `Why don't we + V-bare` -> 'do'. Vế 2 giải thích lý do bận ở hiện tại -> 'am helping' (hoặc 'have to help').",
+                    step4: "Không dùng quá khứ hay tương lai xa cho hành động bận rộn hiện tại."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part IV - Q10",
+                section: "Part IV: Verb Forms",
+                question: "10. I am fond of ________ (do) experiments in the Science class.",
+                correctAnswers: ["doing"],
+                explanation: {
+                    step1: "Tớ rất thích làm các bài thử nghiệm trong giờ Khoa học.",
+                    step2: "• do (v): làm\n• be fond of + V-ing: thích làm cái gì",
+                    step3: "Đứng sau giới từ 'of' động từ chia dạng V-ing -> 'doing'.",
+                    step4: "Không dùng 'to do' hay 'do' nguyên thể sau giới từ 'of'."
+                }
+            },
+
+            // --- PART V: WORD FORMATION (QUESTIONS 1 TO 10) ---
+            {
+                type: "fill",
+                qNumLabel: "Part V - Q1",
+                section: "Part V: Word Formation",
+                question: "1. Not only children but also adults like the Mid - Autumn festival because of its ________ atmosphere. (JOY)",
+                correctAnswers: ["joyful", "joyous"],
+                explanation: {
+                    step1: "Không chỉ trẻ em mà cả người lớn cũng thích Tết Trung thu vì bầu không khí vui tươi của nó.",
+                    step2: "• JOY (n): niềm vui\n• joyful / joyous (adj): vui tươi / hân hoan",
+                    step3: "Đứng trước danh từ 'atmosphere' (bầu không khí) cần một TÍNH TỪ -> 'joyful' (hoặc 'joyous').",
+                    step4: "Không dùng dạng danh từ 'JOY'."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part V - Q2",
+                section: "Part V: Word Formation",
+                question: "2. Reading fairy tales is very good to trigger children's ________ and nurture their souls. (IMAGE)",
+                correctAnswers: ["imagination"],
+                explanation: {
+                    step1: "Đọc truyện cổ tích rất tốt để kích thích trí tưởng tượng của trẻ em và nuôi dưỡng tâm hồn các em.",
+                    step2: "• IMAGE (n/v): hình ảnh\n• imagination (n): trí tưởng tượng",
+                    step3: "Đứng sau sở hữu cách 'children's' cần một DANH TỪ -> 'imagination' (trí tưởng tượng).",
+                    step4: "Không dùng dạng động từ hay tính từ."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part V - Q3",
+                section: "Part V: Word Formation",
+                question: "3. Many children are positively affected by ________ heroes in the stories they are told. (LEGEND)",
+                correctAnswers: ["legendary"],
+                explanation: {
+                    step1: "Nhiều trẻ em chịu ảnh hưởng tích cực từ những anh hùng huyền thoại trong các câu chuyện được kể.",
+                    step2: "• LEGEND (n): truyền thuyết\n• legendary (adj): mang tính huyền thoại",
+                    step3: "Đứng trước danh từ 'heroes' cần một TÍNH TỪ bổ nghĩa -> 'legendary'.",
+                    step4: "Không dùng danh từ 'LEGEND'."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part V - Q4",
+                section: "Part V: Word Formation",
+                question: "4. It is very ________ of him to get jealous with his younger brother. (SELF)",
+                correctAnswers: ["selfish"],
+                explanation: {
+                    step1: "Cậu ấy thật là ích kỷ khi lại đi ghen tị với em trai của mình.",
+                    step2: "• SELF (n): bản thân\n• selfish (adj): ích kỷ",
+                    step3: "Cấu trúc `It is + adj + of sb to-V`. Tính cách ghen tị hẹp hòi -> dùng tính từ 'selfish' (ích kỷ).",
+                    step4: "Không dùng dạng danh từ 'SELF'."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part V - Q5",
+                section: "Part V: Word Formation",
+                question: "5. “The Hare and the Tortoise” gives readers a simple lesson that you shouldn't be ________. (CONFIDENT)",
+                correctAnswers: ["overconfident"],
+                explanation: {
+                    step1: "Truyện “Thỏ và Rùa” mang đến cho người đọc bài học đơn giản rằng bạn không nên quá tự tin / tự cao tự đại.",
+                    step2: "• CONFIDENT (adj): tự tin\n• overconfident (adj): quá tự tin / tự cao",
+                    step3: "Bài học từ chú thỏ kiêu ngạo tự cao dẫn đến thua rùa -> tính từ mang tiền tố tiêu cực 'overconfident'.",
+                    step4: "Không dùng tính từ tích cực 'confident' vì mâu thuẫn với bài học ngụ ngôn."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part V - Q6",
+                section: "Part V: Word Formation",
+                question: "6. Pointing fingers can be seen as an ________ gesture in Malaysia and Indonesia. (OFFEND)",
+                correctAnswers: ["offensive"],
+                explanation: {
+                    step1: "Chỉ tay vào người khác có thể được coi là một hành vi/cử chỉ xúc phạm ở Malaysia và Indonesia.",
+                    step2: "• OFFEND (v): gây xúc phạm\n• offensive (adj): gây xúc phạm / thô lỗ",
+                    step3: "Đứng sau mạo từ 'an' và trước danh từ 'gesture' cần một TÍNH TỪ -> 'offensive'.",
+                    step4: "Không dùng dạng động từ 'OFFEND'."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part V - Q7",
+                section: "Part V: Word Formation",
+                question: "7. Is it ________ for all villagers to take part in this communal event? (MANDATE)",
+                correctAnswers: ["mandatory"],
+                explanation: {
+                    step1: "Có bắt buộc tất cả dân làng phải tham gia vào sự kiện cộng đồng này không?",
+                    step2: "• MANDATE (n/v): lệnh / bắt buộc\n• mandatory (adj): bắt buộc",
+                    step3: "Cấu trúc `Is it + adj + for sb to-V?` -> tính từ 'mandatory' (bắt buộc).",
+                    step4: "Không dùng dạng danh từ hay động từ."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part V - Q8",
+                section: "Part V: Word Formation",
+                question: "8. She dances more ________ than the other dancers. (GRACE)",
+                correctAnswers: ["gracefully"],
+                explanation: {
+                    step1: "Cô ấy múa uyển chuyển / duyên dáng hơn các vũ công khác.",
+                    step2: "• GRACE (n): sự duyên dáng\n• gracefully (adv): một cách uyển chuyển duyên dáng",
+                    step3: "Bổ nghĩa cho động từ thường 'dances' dạng so sánh hơn cần TRẠNG TỪ -> 'more gracefully than'.",
+                    step4: "Không dùng tính từ 'graceful' hay danh từ 'GRACE'."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part V - Q9",
+                section: "Part V: Word Formation",
+                question: "9. The ________ of traditional values must be encouraged among the youngsters. (PRESERVE)",
+                correctAnswers: ["preservation"],
+                explanation: {
+                    step1: "Sự bảo tồn các giá trị truyền thống phải được khuyến khích trong giới trẻ.",
+                    step2: "• PRESERVE (v): bảo tồn\n• preservation (n): sự bảo tồn",
+                    step3: "Đứng sau mạo từ 'The' và trước giới từ 'of' làm chủ ngữ cần DANH TỪ -> 'preservation'.",
+                    step4: "Không dùng động từ 'PRESERVE'."
+                }
+            },
+            {
+                type: "fill",
+                qNumLabel: "Part V - Q10",
+                section: "Part V: Word Formation",
+                question: "10. The little boy's ________ about the world has been developed by reading books. (CURIOUS)",
+                correctAnswers: ["curiosity"],
+                explanation: {
+                    step1: "Sự tò mò của cậu bé về thế giới đã được phát triển nhờ việc đọc sách.",
+                    step2: "• CURIOUS (adj): tò mò\n• curiosity (n): sự tò mò / tính hiếu kỳ",
+                    step3: "Đứng sau sở hữu cách 'The little boy's' làm chủ ngữ cần DANH TỪ -> 'curiosity'.",
+                    step4: "Không dùng tính từ 'CURIOUS'."
+                }
+            }
+        ];
+
+        // Global State variables
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        // Web Audio API Sound Generators
+        function playCorrectSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25);
+                gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.3);
+            } catch(e){}
+        }
+
+        function playWrongSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, ctx.currentTime);
+                osc.frequency.linearRampToValueAtTime(130, ctx.currentTime + 0.3);
+                gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.3);
+            } catch(e){}
+        }
+
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const particles = [];
+            const colors = ['#00D26A', '#FF4757', '#FDCB6E', '#8854C0', '#00C9A7', '#E84393'];
+            
+            for(let i=0; i<90; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: Math.random() * 4 + 3,
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 8
+                });
+            }
+
+            let frame = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += p.rotSpeed;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot * Math.PI / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                    ctx.restore();
+                });
+                frame++;
+                if(frame < 100) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animate();
+        }
+
+        function shuffleOptions(array) {
+            let arr = array.map((opt, idx) => ({ text: opt, originalIndex: idx }));
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizData.forEach((q, qIdx) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `q-card-${qIdx}`;
+
+                let passageHTML = '';
+                if(q.passage) {
+                    passageHTML = `<div class="passage-box">${q.passage}</div>`;
+                }
+
+                let interactiveHTML = '';
+
+                if(q.type === 'mc') {
+                    const shuffled = shuffleOptions(q.options);
+                    q.shuffledOptions = shuffled;
+
+                    let optionsHTML = '';
+                    shuffled.forEach((opt, optIdx) => {
+                        optionsHTML += `
+                            <button class="option-btn" 
+                                    id="opt-${qIdx}-${optIdx}" 
+                                    onclick="selectOption(${qIdx}, ${optIdx}, ${opt.originalIndex})">
+                                ${opt.text}
+                            </button>
+                        `;
+                    });
+
+                    interactiveHTML = `<div class="options-grid" id="opts-grid-${qIdx}">${optionsHTML}</div>`;
+                } else if(q.type === 'fill') {
+                    interactiveHTML = `
+                        <div class="fill-input-wrapper">
+                            <input type="text" class="text-input" id="input-${qIdx}" placeholder="Nhập đáp án của bạn vào đây..." autocomplete="off">
+                            <button class="check-btn" id="check-btn-${qIdx}" onclick="checkFillAnswer(${qIdx})">Kiểm tra 🚀</button>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <span class="section-tag">${q.section}</span>
+                        <span class="question-number">${q.qNumLabel} (${qIdx + 1}/${quizData.length})</span>
+                    </div>
+                    ${passageHTML}
+                    <div class="question-text">${q.question}</div>
+                    ${interactiveHTML}
+                    <div class="explanation-box" id="exp-${qIdx}">
+                        <div class="exp-title">💡 GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG:</div>
+                        <div class="exp-step"><span class="exp-step-title">Bước 1 (Dịch câu):</span> ${q.explanation.step1}</div>
+                        <div class="exp-step"><span class="exp-step-title">Bước 2 (Từ vựng/Đáp án):</span><br>${q.explanation.step2}</div>
+                        <div class="exp-step"><span class="exp-step-title">Bước 3 (Tại sao ĐÚNG):</span> ${q.explanation.step3}</div>
+                        <div class="exp-step"><span class="exp-step-title">Bước 4 (Tại sao SAI / Hướng dẫn sửa):</span> ${q.explanation.step4}</div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function selectOption(qIdx, shuffledIdx, originalIdx) {
+            if(userAnswers[qIdx] !== null) return;
+
+            const q = quizData[qIdx];
+            userAnswers[qIdx] = (originalIdx === q.correct);
+
+            const grid = document.getElementById(`opts-grid-${qIdx}`);
+            const buttons = grid.querySelectorAll('.option-btn');
+            
+            buttons.forEach(btn => btn.disabled = true);
+
+            const selectedBtn = document.getElementById(`opt-${qIdx}-${shuffledIdx}`);
+
+            if(originalIdx === q.correct) {
+                selectedBtn.classList.add('correct');
+                playCorrectSound();
+                triggerConfetti();
+            } else {
+                selectedBtn.classList.add('wrong');
+                playWrongSound();
+                
+                q.shuffledOptions.forEach((opt, idx) => {
+                    if(opt.originalIndex === q.correct) {
+                        document.getElementById(`opt-${qIdx}-${idx}`).classList.add('correct');
+                    }
+                });
+            }
+
+            const expBox = document.getElementById(`exp-${qIdx}`);
+            expBox.style.display = 'block';
+        }
+
+        function checkFillAnswer(qIdx) {
+            if(userAnswers[qIdx] !== null) return;
+
+            const q = quizData[qIdx];
+            const inputEl = document.getElementById(`input-${qIdx}`);
+            const checkBtn = document.getElementById(`check-btn-${qIdx}`);
+            const userVal = inputEl.value.trim().toLowerCase();
+
+            if(!userVal) {
+                alert("Vui lòng nhập đáp án trước khi bấm kiểm tra nhé!");
+                return;
+            }
+
+            inputEl.disabled = true;
+            checkBtn.disabled = true;
+
+            const isCorrect = q.correctAnswers.some(ans => ans.toLowerCase() === userVal);
+            userAnswers[qIdx] = isCorrect;
+
+            if(isCorrect) {
+                inputEl.style.borderColor = "#00D26A";
+                inputEl.style.backgroundColor = "#E8F8F0";
+                playCorrectSound();
+                triggerConfetti();
+            } else {
+                inputEl.style.borderColor = "#FF4757";
+                inputEl.style.backgroundColor = "#FFEAEA";
+                inputEl.classList.add('wrong');
+                playWrongSound();
+            }
+
+            const expBox = document.getElementById(`exp-${qIdx}`);
+            expBox.style.display = 'block';
+        }
+
+        function submitQuiz() {
+            let correctCount = 0;
+            userAnswers.forEach(ans => {
+                if(ans === true) correctCount++;
+            });
+
+            const total = quizData.length;
+            const percentage = Math.round((correctCount / total) * 100);
+
+            document.getElementById('modal-score').innerText = `${correctCount}/${total}`;
+
+            let feedback = '';
+            if(percentage < 50) {
+                feedback = '“Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!”';
+            } else if(percentage <= 80) {
+                feedback = '“Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!”';
+            } else {
+                feedback = '“Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha!”';
+                triggerConfetti();
+            }
+
+            document.getElementById('modal-msg').innerText = feedback;
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
